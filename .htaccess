@@ -1,0 +1,29 @@
+ErrorDocument 404 /diary_app/404.php
+ErrorDocument 403 /diary_app/404.php
+Options -Indexes
+
+# Maxfiy fayllarni yopish
+<Files ".env">
+    Order deny,allow
+    Deny from all
+</Files>
+
+<Files "*.log">
+    Order deny,allow
+    Deny from all
+</Files>
+
+<Files "composer.json">
+    Order deny,allow
+    Deny from all
+</Files>
+
+<Files "README.txt">
+    Order deny,allow
+    Deny from all
+</Files>
+
+# XSS himoya
+Header set X-XSS-Protection "1; mode=block"
+Header set X-Content-Type-Options "nosniff"
+Header set X-Frame-Options "SAMEORIGIN"
